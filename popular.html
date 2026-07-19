@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <script src="auth-boot.js"></script>
+    <title>الأكثر شعبية | SeriesTracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SeriesTracker">
+        <img src="logo/weblogo.png" alt="" />
+        <span>SeriesTracker</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">
+          <img src="logo/homew.png" alt="" />
+          <span>الرئيسية</span>
+        </a>
+        <a href="list.html">
+          <img src="logo/listw.png" alt="" />
+          <span>قائمتي</span>
+        </a>
+        <a href="search.html">
+          <img src="logo/searchw.png" alt="" />
+          <span>اكتشف</span>
+        </a>
+        <a href="favorites.html">
+          <img src="logo/heartw.png" alt="" />
+          <span>المفضلة</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="login-btn" type="button" data-open-login>
+          <img src="logo/userw.png" alt="" />
+          <span>تسجيل دخول</span>
+        </button>
+        <div class="header-search-mini" data-mini-search>
+          <label class="search-box" aria-label="بحث مصغر">
+            <img src="logo/searchw.png" alt="" />
+            <input type="search" placeholder="ابحث عن مسلسل..." data-mini-search-input />
+          </label>
+          <div class="mini-search-panel" data-mini-search-panel aria-label="قائمة البحث المصغر"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell collection-page" data-collection="popular">
+      <section class="collection-head" aria-labelledby="collection-title">
+        <div class="section-title">
+          <img src="logo/popular.png" alt="" />
+          <h1 id="collection-title">الأكثر شعبية</h1>
+        </div>
+        <a class="back-home-btn" href="index.html">
+          <img src="logo/right-arrow.png" alt="" />
+          <span>عودة</span>
+        </a>
+      </section>
+
+      <section class="collection-grid collection-poster-grid" id="collectionGrid" aria-label="كل المسلسلات الأكثر شعبية"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-column footer-brand" aria-labelledby="footer-brand-title">
+          <h2 id="footer-brand-title">Series Tracker</h2>
+          <p>تابع تقدمك في مشاهدة المسلسلات بكل سهولة.</p>
+        </section>
+        <nav class="footer-column" aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title">الروابط</h2>
+          <a href="index.html">الرئيسية</a>
+          <a href="search.html">اكتشف</a>
+          <a href="list.html">قائمتي</a>
+          <a href="favorites.html">المفضلة</a>
+        </nav>
+        <nav class="footer-column" aria-labelledby="footer-support-title">
+          <h2 id="footer-support-title">الدعم</h2>
+          <a href="contact.html">تواصل معنا</a>
+          <a href="report.html">الإبلاغ عن مشكلة</a>
+          <a href="faq.html">الأسئلة الشائعة</a>
+        </nav>
+        <nav class="footer-column" aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title">القانونية</h2>
+          <a href="privacy.html">سياسة الخصوصية</a>
+          <a href="terms.html">شروط الاستخدام</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Series Tracker. All rights reserved.</p>
+        <small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+      </div>
+    </footer>
+
+    <nav class="mobile-tabs" aria-label="تنقل الجوال">
+      <a href="index.html">
+        <img src="logo/homew.png" alt="" />
+        <span>الرئيسية</span>
+      </a>
+      <a href="search.html">
+        <img src="logo/searchw.png" alt="" />
+        <span>اكتشف</span>
+      </a>
+      <a href="list.html">
+        <img src="logo/listw.png" alt="" />
+        <span>قائمتي</span>
+      </a>
+      <a href="favorites.html">
+        <img src="logo/heartw.png" alt="" />
+        <span>المفضلة</span>
+      </a>
+    </nav>
+
+    <div class="modal-backdrop" data-login-modal aria-hidden="true">
+      <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="close-modal" type="button" aria-label="إغلاق النافذة" data-close-login>×</button>
+        <img class="modal-logo" src="logo/weblogo.png" alt="" />
+        <h2 id="login-title">تسجيل دخول</h2>
+        <p class="login-intro">سجّل دخولك لمتابعة مسلسلاتك ومزامنة تقدم المشاهدة.</p>
+        <button class="google-btn" type="button">
+          <img src="logo/google.png" alt="" />
+          <span>المتابعة باستخدام Google</span>
+        </button>
+        <div class="divider"><span>أو</span></div>
+        <form class="login-form">
+          <label class="field-label">
+            <span>البريد الإلكتروني</span>
+            <span class="input-shell">
+              <img class="input-icon" src="logo/email.png" alt="" />
+              <input type="email" autocomplete="email" />
+            </span>
+          </label>
+          <label class="field-label">
+            <span>كلمة المرور</span>
+            <span class="input-shell password-shell">
+              <img class="input-icon" src="logo/password.png" alt="" />
+              <input type="password" autocomplete="current-password" data-password-input />
+              <button class="toggle-password" type="button" data-toggle-password aria-label="إظهار كلمة المرور" aria-pressed="false">
+                <img src="logo/view.png" alt="" data-password-icon />
+              </button>
+            </span>
+          </label>
+          <div class="form-row">
+            <label class="remember-me">
+              <input type="checkbox" />
+              <span>تذكرني</span>
+            </label>
+            <a href="#">نسيت كلمة المرور؟</a>
+          </div>
+          <button class="primary-btn full-width" type="submit">تسجيل دخول</button>
+          <p class="signup-prompt">ليس لديك حساب؟ <a href="#">إنشاء حساب</a></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="auth-enhancements.js"></script>
+    <script type="module" src="firebase-auth.js"></script>
+    <script type="module" src="favorites-controller.js"></script>
+    <script src="tmdb-config.js"></script>
+    <script src="tmdb-service.js"></script>
+    <script src="shared-search.js"></script>
+    <script src="collection.js"></script>
+    <script src="ux-enhancements.js"></script>
+  </body>
+</html>

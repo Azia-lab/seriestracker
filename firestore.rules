@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isOwner(userId) && request.auth.token.email_verified == true;
+    }
+
+    match /users/{userId} {
+      allow create: if isOwner(userId) && request.resource.data.uid == userId;
+      allow read, delete: if isVerifiedOwner(userId);
+      allow update: if isVerifiedOwner(userId)
+        && (
+          request.resource.data.username == resource.data.username
+          || (
+            request.resource.data.usernameChangedAt == request.time
+            && (
+              !('usernameChangedAt' in resource.data)
+              || request.time >= resource.data.usernameChangedAt + duration.value(30, 'd')
+            )
+          )
+        );
+
+      match /favorites/{tvId} {
+        allow read, write: if isVerifiedOwner(userId);
+      }
+
+      match /myList/{tvId} {
+        allow read, write: if isVerifiedOwner(userId);
+      }
+
+      match /watchProgress/{tvId} {
+        allow read, write: if isVerifiedOwner(userId);
+
+        match /episodes/{episodeKey} {
+          allow read, write: if isVerifiedOwner(userId);
+        }
+      }
+    }
+  }
+}

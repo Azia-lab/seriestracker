@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <script src="auth-boot.js"></script>
+    <title>تفاصيل المسلسل | SeriesTracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="series-details.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SeriesTracker">
+        <img src="logo/weblogo.png" alt="" />
+        <span>SeriesTracker</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">
+          <img src="logo/homew.png" alt="" />
+          <span>الرئيسية</span>
+        </a>
+        <a href="list.html">
+          <img src="logo/listw.png" alt="" />
+          <span>قائمتي</span>
+        </a>
+        <a href="search.html">
+          <img src="logo/searchw.png" alt="" />
+          <span>اكتشف</span>
+        </a>
+        <a href="favorites.html">
+          <img src="logo/heartw.png" alt="" />
+          <span>المفضلة</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="login-btn" type="button" data-open-login>
+          <img src="logo/userw.png" alt="" />
+          <span>تسجيل دخول</span>
+        </button>
+        <div class="header-search-mini" data-mini-search>
+          <label class="search-box" aria-label="بحث مصغر">
+            <img src="logo/searchw.png" alt="" />
+            <input type="search" placeholder="ابحث عن مسلسل..." data-mini-search-input />
+          </label>
+          <div class="mini-search-panel" data-mini-search-panel aria-label="قائمة البحث المصغر"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="details-shell">
+      <section class="details-hero" aria-labelledby="series-title">
+        <div class="details-hero-bg" aria-hidden="true" data-series-backdrop></div>
+        <div class="details-hero-inner">
+          <aside class="series-poster" aria-label="بوستر المسلسل">
+            <div class="series-poster-art">
+              <img src="logo/series.png" alt="" data-poster-image data-series-poster />
+              <span data-series-poster-title>جاري التحميل...</span>
+            </div>
+          </aside>
+
+          <div class="series-info">
+            <span class="details-kicker" data-featured-kicker hidden>مسلسل مميز</span>
+            <h1 id="series-title" data-series-title>جاري التحميل...</h1>
+            <div class="details-meta" aria-label="معلومات المسلسل">
+              <span class="rating" data-series-rating>—</span>
+              <span data-series-year>غير محدد</span>
+              <span data-series-seasons>— مواسم</span>
+              <span data-series-episodes>— حلقات</span>
+              <span class="status-pill" data-series-status>غير معروف</span>
+            </div>
+            <div class="genre-list" aria-label="التصنيفات" data-series-genres></div>
+            <div class="streaming-network-list" data-series-networks hidden></div>
+            <p class="series-description" data-series-description>يتم تحميل وصف المسلسل...</p>
+            <div class="details-actions">
+              <button class="details-action-btn primary-detail-action" type="button" data-my-list-action data-label="إضافة إلى قائمتي" data-active-label="في قائمتي" data-active-icon="logo/check.png" aria-pressed="false" aria-busy="true" disabled>
+                <img src="logo/plusw.png" alt="" />
+                <span>إضافة إلى قائمتي</span>
+              </button>
+              <button class="details-action-btn" type="button" data-favorite-action data-label="إضافة إلى المفضلة" data-active-label="في المفضلة" data-active-icon="logo/heartred.png" aria-pressed="false" aria-busy="true" disabled>
+                <img src="logo/heartw.png" alt="" />
+                <span>إضافة إلى المفضلة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seasons-section" aria-labelledby="seasons-title">
+        <div class="seasons-heading">
+          <div class="section-title">
+            <img src="logo/episode.png" alt="" />
+            <h2 id="seasons-title">المواسم والحلقات</h2>
+          </div>
+          <p>تُحمّل حلقات كل موسم عند فتحه.</p>
+        </div>
+
+        <div class="seasons-list" id="seasonsList" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-column footer-brand" aria-labelledby="footer-brand-title">
+          <h2 id="footer-brand-title">Series Tracker</h2>
+          <p>تابع تقدمك في مشاهدة المسلسلات بكل سهولة.</p>
+        </section>
+        <nav class="footer-column" aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title">الروابط</h2>
+          <a href="index.html">الرئيسية</a>
+          <a href="search.html">اكتشف</a>
+          <a href="list.html">قائمتي</a>
+          <a href="favorites.html">المفضلة</a>
+        </nav>
+        <nav class="footer-column" aria-labelledby="footer-support-title">
+          <h2 id="footer-support-title">الدعم</h2>
+          <a href="contact.html">تواصل معنا</a>
+          <a href="report.html">الإبلاغ عن مشكلة</a>
+          <a href="faq.html">الأسئلة الشائعة</a>
+        </nav>
+        <nav class="footer-column" aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title">القانونية</h2>
+          <a href="privacy.html">سياسة الخصوصية</a>
+          <a href="terms.html">شروط الاستخدام</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Series Tracker. All rights reserved.</p>
+        <small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+      </div>
+    </footer>
+
+    <nav class="mobile-tabs" aria-label="تنقل الجوال">
+      <a href="index.html">
+        <img src="logo/homew.png" alt="" />
+        <span>الرئيسية</span>
+      </a>
+      <a href="search.html">
+        <img src="logo/searchw.png" alt="" />
+        <span>اكتشف</span>
+      </a>
+      <a href="list.html">
+        <img src="logo/listw.png" alt="" />
+        <span>قائمتي</span>
+      </a>
+      <a href="favorites.html">
+        <img src="logo/heartw.png" alt="" />
+        <span>المفضلة</span>
+      </a>
+    </nav>
+
+    <div class="modal-backdrop" data-login-modal aria-hidden="true">
+      <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="close-modal" type="button" aria-label="إغلاق النافذة" data-close-login>×</button>
+        <img class="modal-logo" src="logo/weblogo.png" alt="" />
+
+        <div class="auth-view" data-auth-view="login">
+          <h2 id="login-title">تسجيل دخول</h2>
+          <p class="login-intro">سجّل دخولك لمتابعة مسلسلاتك ومزامنة تقدم المشاهدة.</p>
+          <button class="google-btn" type="button">
+            <img src="logo/google.png" alt="" />
+            <span>المتابعة باستخدام Google</span>
+          </button>
+          <div class="divider"><span>أو</span></div>
+          <form class="login-form" data-login-form>
+            <label class="field-label">
+              <span>البريد الإلكتروني</span>
+              <span class="input-shell">
+                <img class="input-icon" src="logo/email.png" alt="" />
+                <input type="email" autocomplete="email" data-login-email />
+              </span>
+            </label>
+            <label class="field-label">
+              <span>كلمة المرور</span>
+              <span class="input-shell password-shell">
+                <img class="input-icon" src="logo/password.png" alt="" />
+                <input type="password" autocomplete="current-password" data-password-input />
+                <button class="toggle-password" type="button" data-toggle-password aria-label="إظهار كلمة المرور" aria-pressed="false">
+                  <img src="logo/view.png" alt="" data-password-icon />
+                </button>
+              </span>
+            </label>
+            <div class="form-row">
+              <label class="remember-me">
+                <input type="checkbox" />
+                <span>تذكرني</span>
+              </label>
+              <a href="#">نسيت كلمة المرور؟</a>
+            </div>
+            <button class="primary-btn full-width" type="submit">تسجيل دخول</button>
+            <p class="signup-prompt">ليس لديك حساب؟ <a href="#signup" data-auth-target="signup">إنشاء حساب</a></p>
+          </form>
+        </div>
+
+        <div class="auth-view signup-view" data-auth-view="signup" hidden>
+          <h2 id="signup-title">إنشاء حساب</h2>
+          <p class="login-intro">أنشئ حسابك للبدء في متابعة مسلسلاتك وحفظ تقدمك.</p>
+          <form class="login-form signup-form" data-signup-form novalidate>
+            <label class="field-label" data-signup-field="username">
+              <span>اسم المستخدم</span>
+              <span class="input-shell">
+                <img class="input-icon" src="logo/user.png" alt="" />
+                <input type="text" name="username" autocomplete="username" minlength="4" required spellcheck="false" data-signup-input="username" aria-describedby="signup-username-error" />
+              </span>
+              <small class="field-error" id="signup-username-error" data-signup-error="username" aria-live="polite"></small>
+            </label>
+
+            <label class="field-label" data-signup-field="email">
+              <span>البريد الإلكتروني</span>
+              <span class="input-shell">
+                <img class="input-icon" src="logo/email.png" alt="" />
+                <input type="email" name="email" autocomplete="email" required data-signup-input="email" aria-describedby="signup-email-error" />
+              </span>
+              <small class="field-error" id="signup-email-error" data-signup-error="email" aria-live="polite"></small>
+            </label>
+
+            <label class="field-label" data-signup-field="birthdate">
+              <span>تاريخ الميلاد</span>
+              <span class="input-shell date-shell">
+                <input type="date" name="birthdate" autocomplete="bday" required data-signup-input="birthdate" aria-describedby="signup-birthdate-error" />
+              </span>
+              <small class="field-error" id="signup-birthdate-error" data-signup-error="birthdate" aria-live="polite"></small>
+            </label>
+
+            <label class="field-label" data-signup-field="password">
+              <span>كلمة المرور</span>
+              <span class="input-shell password-shell">
+                <img class="input-icon" src="logo/password.png" alt="" />
+                <input type="password" name="password" autocomplete="new-password" minlength="8" required data-password-input data-signup-input="password" aria-describedby="signup-password-error" />
+                <button class="toggle-password" type="button" data-toggle-password aria-label="إظهار كلمة المرور" aria-pressed="false">
+                  <img src="logo/view.png" alt="" data-password-icon />
+                </button>
+              </span>
+              <small class="field-error" id="signup-password-error" data-signup-error="password" aria-live="polite"></small>
+            </label>
+
+            <label class="field-label" data-signup-field="confirmPassword">
+              <span>تأكيد كلمة المرور</span>
+              <span class="input-shell password-shell">
+                <img class="input-icon" src="logo/password.png" alt="" />
+                <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required data-password-input data-signup-input="confirmPassword" aria-describedby="signup-confirm-password-error" />
+                <button class="toggle-password" type="button" data-toggle-password aria-label="إظهار كلمة المرور" aria-pressed="false">
+                  <img src="logo/view.png" alt="" data-password-icon />
+                </button>
+              </span>
+              <small class="field-error" id="signup-confirm-password-error" data-signup-error="confirmPassword" aria-live="polite"></small>
+            </label>
+
+            <div class="terms-field" data-signup-field="terms">
+              <label class="terms-consent">
+                <input type="checkbox" name="terms" required data-signup-input="terms" aria-describedby="signup-terms-error" />
+                <span>أوافق على <a href="legal.html" target="_blank" rel="noopener noreferrer">شروط الاستخدام</a> و<a href="legal.html" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a></span>
+              </label>
+              <small class="field-error" id="signup-terms-error" data-signup-error="terms" aria-live="polite"></small>
+            </div>
+
+            <button class="primary-btn full-width signup-submit" type="submit" disabled aria-disabled="true">إنشاء حساب</button>
+            <p class="signup-status" data-signup-status role="status" aria-live="polite"></p>
+            <p class="signup-prompt">لديك حساب بالفعل؟ <a href="#login" data-auth-target="login">تسجيل الدخول</a></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="auth-enhancements.js"></script>
+    <script type="module" src="firebase-auth.js"></script>
+    <script type="module" src="favorites-controller.js"></script>
+    <script type="module" src="my-list-controller.js"></script>
+    <script type="module" src="watch-progress-controller.js"></script>
+    <script src="tmdb-config.js"></script>
+    <script src="tmdb-service.js"></script>
+    <script src="shared-search.js"></script>
+    <script src="series-details.js"></script>
+    <script src="ux-enhancements.js"></script>
+  </body>
+</html>

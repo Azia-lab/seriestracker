@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <script src="auth-boot.js"></script>
+    <title>اكتشف | SeriesTracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="discover-page-body">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SeriesTracker">
+        <img src="logo/weblogo.png" alt="" />
+        <span>SeriesTracker</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">
+          <img src="logo/homew.png" alt="" />
+          <span>الرئيسية</span>
+        </a>
+        <a href="list.html">
+          <img src="logo/listw.png" alt="" />
+          <span>قائمتي</span>
+        </a>
+        <a class="active" href="search.html">
+          <img src="logo/searchw.png" alt="" />
+          <span>اكتشف</span>
+        </a>
+        <a href="favorites.html">
+          <img src="logo/heartw.png" alt="" />
+          <span>المفضلة</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="login-btn" type="button" data-open-login>
+          <img src="logo/userw.png" alt="" />
+          <span>تسجيل دخول</span>
+        </button>
+        <div class="header-search-mini" data-mini-search>
+          <label class="search-box" aria-label="بحث مصغر">
+            <img src="logo/searchw.png" alt="" />
+            <input type="search" placeholder="ابحث عن مسلسل..." data-mini-search-input />
+          </label>
+          <div class="mini-search-panel" data-mini-search-panel aria-label="قائمة البحث المصغر"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell search-page">
+      <section class="search-hero" aria-label="البحث عن مسلسل">
+        <label class="search-page-box" aria-label="بحث عن مسلسل">
+          <img src="logo/searchw.png" alt="" />
+          <input type="search" placeholder="أبحث عن مسلسل" data-search-input />
+        </label>
+
+        <div class="discover-filter-access" aria-label="خيارات التصفية">
+          <button class="discover-filter-open-btn" type="button" aria-haspopup="dialog" data-open-filter-modal>
+            <img src="logo/filter.png" alt="" />
+            <span>الفلاتر</span>
+            <span class="discover-filter-count" data-filter-count hidden>0</span>
+          </button>
+          <div class="discover-active-filters discover-page-filter-chips" data-active-filters hidden aria-label="الفلاتر النشطة"></div>
+        </div>
+      </section>
+
+      <section class="search-results-section" aria-labelledby="results-title">
+        <div class="section-head search-results-head">
+          <div class="discover-results-heading">
+            <div class="section-title">
+              <img src="logo/searchw.png" alt="" />
+              <h2 id="results-title">اكتشف</h2>
+            </div>
+            <p data-results-context hidden></p>
+          </div>
+        </div>
+        <div class="search-results-list" id="searchResults"></div>
+        <div class="search-load-more">
+          <button class="primary-btn" type="button" data-search-load-more hidden>
+            <span class="load-more-spinner" data-load-more-spinner hidden aria-hidden="true"></span>
+            <span>تحميل المزيد</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="discover-filter-modal-backdrop" data-filter-modal aria-hidden="true">
+      <section class="discover-filter-modal" role="dialog" aria-modal="true" aria-labelledby="filter-modal-title" aria-describedby="filter-modal-description">
+        <header class="discover-filter-modal-head">
+          <div>
+            <h2 id="filter-modal-title">تصفية النتائج</h2>
+            <p id="filter-modal-description">اختر ما يناسبك لتخصيص المسلسلات المعروضة.</p>
+          </div>
+          <button class="discover-filter-close" type="button" aria-label="إغلاق نافذة الفلاتر" data-close-filter-modal>×</button>
+        </header>
+
+        <div class="discover-filter-modal-content">
+          <div class="discover-active-filters discover-modal-filter-chips" data-draft-active-filters hidden aria-label="الفلاتر المختارة"></div>
+
+          <div class="discover-filter-sections">
+            <section class="discover-filter-section discover-filter-section-wide" aria-labelledby="filter-sort-title">
+              <div class="discover-filter-section-head">
+                <h3 id="filter-sort-title">الترتيب</h3>
+                <span>اختر ترتيبًا واحدًا</span>
+              </div>
+              <div class="discover-sort-options" role="radiogroup" aria-label="خيارات الترتيب" data-sort-options></div>
+            </section>
+
+            <section class="discover-filter-section discover-filter-section-wide" aria-labelledby="filter-genre-title">
+              <div class="discover-filter-section-head">
+                <h3 id="filter-genre-title">النوع</h3>
+                <span>يمكن اختيار أكثر من نوع</span>
+              </div>
+              <div class="discover-genre-options" role="group" aria-label="أنواع المسلسلات" data-genre-options></div>
+            </section>
+
+            <section class="discover-filter-section" aria-labelledby="filter-network-title">
+              <div class="discover-filter-section-head">
+                <h3 id="filter-network-title">الشبكة</h3>
+                <span>يمكن اختيار أكثر من شبكة</span>
+              </div>
+              <div class="discover-network-options" role="group" aria-label="شبكات العرض" data-network-options></div>
+            </section>
+
+            <section class="discover-filter-section" aria-labelledby="filter-year-title">
+              <div class="discover-filter-section-head">
+                <h3 id="filter-year-title">سنة الإصدار</h3>
+                <span>اختر سنة واحدة</span>
+              </div>
+              <button class="discover-year-picker-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-year-picker>
+                <span data-year-picker-summary>كل السنوات</span>
+                <span class="discover-year-picker-arrow" aria-hidden="true">⌄</span>
+              </button>
+            </section>
+          </div>
+        </div>
+
+        <div class="discover-year-picker-layer" data-year-picker hidden>
+          <section class="discover-year-picker-panel" role="dialog" aria-modal="true" aria-labelledby="year-picker-title">
+            <header class="discover-year-picker-head">
+              <div>
+                <h3 id="year-picker-title">سنة الإصدار</h3>
+                <p>ابحث عن السنة ثم اخترها من القائمة.</p>
+              </div>
+              <button class="discover-filter-close discover-year-picker-close" type="button" aria-label="إغلاق قائمة السنوات" data-close-year-picker>×</button>
+            </header>
+            <label class="discover-year-search">
+              <img src="logo/searchw.png" alt="" />
+              <input type="search" inputmode="numeric" placeholder="ابحث عن سنة" aria-label="البحث عن سنة" data-year-search />
+            </label>
+            <div class="discover-year-options" role="radiogroup" aria-label="سنوات الإصدار" data-year-options></div>
+          </section>
+        </div>
+
+        <footer class="discover-filter-modal-actions">
+          <button class="discover-clear-all-btn" type="button" data-reset-filters>مسح الكل</button>
+          <button class="primary-btn discover-apply-filters-btn" type="button" data-apply-filters>عرض النتائج</button>
+        </footer>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-column footer-brand" aria-labelledby="footer-brand-title">
+          <h2 id="footer-brand-title">Series Tracker</h2>
+          <p>تابع تقدمك في مشاهدة المسلسلات بكل سهولة.</p>
+        </section>
+        <nav class="footer-column" aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title">الروابط</h2>
+          <a href="index.html">الرئيسية</a>
+          <a href="search.html">اكتشف</a>
+          <a href="list.html">قائمتي</a>
+          <a href="favorites.html">المفضلة</a>
+        </nav>
+        <nav class="footer-column" aria-labelledby="footer-support-title">
+          <h2 id="footer-support-title">الدعم</h2>
+          <a href="contact.html">تواصل معنا</a>
+          <a href="report.html">الإبلاغ عن مشكلة</a>
+          <a href="faq.html">الأسئلة الشائعة</a>
+        </nav>
+        <nav class="footer-column" aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title">القانونية</h2>
+          <a href="privacy.html">سياسة الخصوصية</a>
+          <a href="terms.html">شروط الاستخدام</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Series Tracker. All rights reserved.</p>
+        <small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+      </div>
+    </footer>
+
+    <nav class="mobile-tabs" aria-label="تنقل الجوال">
+      <a href="index.html">
+        <img src="logo/homew.png" alt="" />
+        <span>الرئيسية</span>
+      </a>
+      <a class="active" href="search.html">
+        <img src="logo/searchw.png" alt="" />
+        <span>اكتشف</span>
+      </a>
+      <a href="list.html">
+        <img src="logo/listw.png" alt="" />
+        <span>قائمتي</span>
+      </a>
+      <a href="favorites.html">
+        <img src="logo/heartw.png" alt="" />
+        <span>المفضلة</span>
+      </a>
+    </nav>
+
+    <div class="modal-backdrop" data-login-modal aria-hidden="true">
+      <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="close-modal" type="button" aria-label="إغلاق النافذة" data-close-login>×</button>
+        <img class="modal-logo" src="logo/weblogo.png" alt="" />
+        <h2 id="login-title">تسجيل دخول</h2>
+        <p class="login-intro">سجّل دخولك لمتابعة مسلسلاتك ومزامنة تقدم المشاهدة.</p>
+        <button class="google-btn" type="button">
+          <img src="logo/google.png" alt="" />
+          <span>المتابعة باستخدام Google</span>
+        </button>
+        <div class="divider"><span>أو</span></div>
+        <form class="login-form">
+          <label class="field-label">
+            <span>البريد الإلكتروني</span>
+            <span class="input-shell">
+              <img class="input-icon" src="logo/email.png" alt="" />
+              <input type="email" autocomplete="email" />
+            </span>
+          </label>
+          <label class="field-label">
+            <span>كلمة المرور</span>
+            <span class="input-shell password-shell">
+              <img class="input-icon" src="logo/password.png" alt="" />
+              <input type="password" autocomplete="current-password" data-password-input />
+              <button class="toggle-password" type="button" data-toggle-password aria-label="إظهار كلمة المرور" aria-pressed="false">
+                <img src="logo/view.png" alt="" data-password-icon />
+              </button>
+            </span>
+          </label>
+          <div class="form-row">
+            <label class="remember-me">
+              <input type="checkbox" />
+              <span>تذكرني</span>
+            </label>
+            <a href="#">نسيت كلمة المرور؟</a>
+          </div>
+          <button class="primary-btn full-width" type="submit">تسجيل دخول</button>
+          <p class="signup-prompt">ليس لديك حساب؟ <a href="#">إنشاء حساب</a></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="auth-enhancements.js"></script>
+    <script type="module" src="firebase-auth.js"></script>
+    <script type="module" src="favorites-controller.js"></script>
+    <script src="tmdb-config.js"></script>
+    <script src="tmdb-service.js"></script>
+    <script src="shared-search.js"></script>
+    <script src="search.js"></script>
+    <script src="ux-enhancements.js"></script>
+  </body>
+</html>
